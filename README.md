@@ -30,16 +30,11 @@ Referências do universo de jogos contribuíram para a direção criativa, mas a
 - **Mission Files:** arquivo interativo para navegar pelos projetos em destaque e consultar seus registros.
 - **Engineering Matrix:** tecnologias e áreas de atuação organizadas sem percentuais arbitrários.
 - **Engineering Log:** trajetória profissional relacionada a ambientes, processos e decisões críticas.
-- **Engineering Process:** fluxo de descoberta, requisitos, implementação, testes, validação, documentação e entrega.
+- **Engineering Process:** fluxo de descoberta, requisitos, implementação, testes, validação, documentação e entrega, com ferramentas de IA em papéis definidos (ChatGPT e Claude no refinamento e na revisão, Gemini na pesquisa e na documentação, Claude Code na implementação em fatias pequenas), sempre com escopo definido por mim, revisão de cada fatia e commit só depois dos testes e da minha aprovação.
 - **Formação & Certificações:** formação acadêmica, certificação e treinamentos complementares.
 - **Soft Skills:** competências comportamentais apresentadas como sinais visuais, sem métricas inventadas.
 - **Contact HUD:** canais profissionais e acesso ao currículo.
 - **Português e English:** conteúdo internacionalizado com persistência da preferência de idioma.
-- **A.L.I.A.:** subsistema visual de apoio à engenharia.
-
-### A.L.I.A.
-
-**A.L.I.A. — Assistente Lógica de Implementação e Apoio** representa o uso supervisionado de inteligência artificial como ferramenta de suporte à pesquisa técnica, documentação, testes e investigação de erros. Ela não é um chatbot, agente autônomo ou sistema de IA executado dentro do portfólio.
 
 ## Projetos em destaque
 

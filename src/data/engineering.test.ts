@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  aliaWorkflows,
   coreTechnologies,
   engineeringAreas,
   systemOverview,
@@ -25,7 +24,6 @@ describe("engineering data", () => {
   it("uses unique stable identifiers", () => {
     expectUnique(engineeringAreas.map(({ id }) => id));
     expectUnique(systemOverview.map(({ id }) => id));
-    expectUnique(aliaWorkflows.map(({ id }) => id));
   });
 
   it("groups the approved engineering capabilities without scores", () => {
@@ -60,7 +58,16 @@ describe("engineering data", () => {
     ).toEqual(expect.arrayContaining(["Docker", "Docker Compose"]));
     expect(
       engineeringAreas.find(({ id }) => id === "engineering")?.technologies,
-    ).toEqual(expect.arrayContaining(["Jest", "Vitest", "Testing Library"]));
+    ).toEqual([
+      "Git",
+      "GitHub",
+      "Claude Code",
+      "ChatGPT",
+      "Gemini",
+      "Jest",
+      "Vitest",
+      "Testing Library",
+    ]);
     expectUnique(engineeringAreas.flatMap(({ technologies }) => technologies));
   });
 
@@ -70,12 +77,9 @@ describe("engineering data", () => {
     );
 
     expect(values).toEqual({
-      interface: "ready",
       languages: "bilingual",
       missions: "threeProjects",
       engineering: "matrixAndLog",
-      character: "integrated",
-      contact: "available",
     });
   });
 });

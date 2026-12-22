@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import i18n from "../../i18n";
@@ -24,40 +24,16 @@ describe("CharacterStage", () => {
     expect(character.getAttribute("src")).toContain("josiane-character");
   });
 
-  it("keeps FRAME // 01 separate from the translated A.L.I.A. figure", async () => {
-    const { container, rerender } = render(<CharacterStage />);
-    const companion = screen.getByRole("figure", {
-      name: "Representação da A.L.I.A., assistente de apoio ao desenvolvimento.",
-    });
+  it("keeps FRAME // 01 and shows only the Josiane character", () => {
+    const { container } = render(<CharacterStage />);
 
-    expect(within(companion).getByText("A.L.I.A.")).toBeInTheDocument();
-    expect(
-      within(companion).queryByText("Assistente Lógica de Implementação e Apoio"),
-    ).not.toBeInTheDocument();
-    expect(within(companion).queryByRole("button")).not.toBeInTheDocument();
-    expect(within(companion).queryByRole("link")).not.toBeInTheDocument();
-    expect(within(companion).queryByRole("textbox")).not.toBeInTheDocument();
-    expect(companion).toHaveAttribute("tabindex", "0");
-    expect(container.querySelector(".character-stage__viewport")).toContainElement(
-      companion,
-    );
-    expect(container.querySelector(".character-stage__companion-frame")).not.toBeInTheDocument();
     expect(container.querySelector(".character-stage__frame-marker")).toHaveTextContent(
       "FRAME // 01",
     );
-
-    const mascot = companion.querySelector("img");
-    expect(mascot).toHaveAttribute("alt", "");
-    expect(mascot?.getAttribute("src")).toContain("alia-mascot");
+    expect(screen.queryByRole("figure")).not.toBeInTheDocument();
+    expect(screen.queryByText("A.L.I.A.")).not.toBeInTheDocument();
+    expect(container.querySelectorAll("img")).toHaveLength(1);
+    expect(container.querySelector('img[src*="alia-mascot"]')).not.toBeInTheDocument();
     expect(container.querySelectorAll("h1")).toHaveLength(0);
-
-    await i18n.changeLanguage("en");
-    rerender(<CharacterStage />);
-
-    expect(
-      screen.getByRole("figure", {
-        name: "Representation of A.L.I.A., development support assistant.",
-      }),
-    ).toBeInTheDocument();
   });
 });

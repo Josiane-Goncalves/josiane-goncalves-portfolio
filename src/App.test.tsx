@@ -54,14 +54,13 @@ describe("App", () => {
     });
     const [certifications] = certificationPanels;
 
-    for (const moduleTitle of ["VISÃO DO SISTEMA", "A.L.I.A."]) {
-      expect(
-        within(systemRail).getByRole("heading", {
-          level: 2,
-          name: moduleTitle,
-        }),
-      ).toBeInTheDocument();
-    }
+    expect(
+      within(systemRail).getByRole("heading", {
+        level: 2,
+        name: "VISÃO DO SISTEMA",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/A\.L\.I\.A\./)).not.toBeInTheDocument();
 
     for (const moduleTitle of ["ACESSO RÁPIDO", "Soft Skills"]) {
       expect(
@@ -69,17 +68,17 @@ describe("App", () => {
       ).toBeInTheDocument();
     }
 
+    const railHeadings = within(systemRail)
+      .getAllByRole("heading", { level: 2 })
+      .map((heading) => heading.textContent);
+    expect(railHeadings.slice(-2)).toEqual(["Soft Skills", "Disponibilidade"]);
+
     expect(certificationPanels).toHaveLength(1);
     expect(systemRail).not.toContainElement(certifications);
     expect(certifications).toBeInTheDocument();
     expect(
       screen.getByRole("img", {
         name: "Representação estilizada de Josiane Gonçalves segurando um notebook.",
-      }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("figure", {
-        name: "Representação da A.L.I.A., assistente de apoio ao desenvolvimento.",
       }),
     ).toBeInTheDocument();
 

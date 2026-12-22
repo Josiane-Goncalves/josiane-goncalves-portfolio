@@ -85,4 +85,23 @@ describe("support modules", () => {
     expect(screen.getByText("Problem Solving")).toBeInTheDocument();
     expect(screen.getByText("Emotional Intelligence")).toBeInTheDocument();
   });
+
+  it("scales the insight waves by height without distortion and fills wide containers", () => {
+    const { container } = render(<SoftSkillsPanel />);
+
+    const waves = container.querySelector("[data-insights-waves] svg");
+    expect(waves).toHaveAttribute("preserveAspectRatio", "xMidYMid meet");
+    expect(waves).not.toHaveAttribute("preserveAspectRatio", "none");
+    expect(waves).toHaveAttribute("viewBox", "130 0 60 96");
+    const paths = Array.from(waves?.querySelectorAll("path") ?? []);
+    expect(paths).toHaveLength(3);
+    for (const path of paths) {
+      const xs = Array.from(
+        path.getAttribute("d")?.matchAll(/[MC]?(-?\d+) -?\d+/g) ?? [],
+        ([, x]) => Number(x),
+      );
+      expect(Math.min(...xs)).toBeLessThanOrEqual(-600);
+      expect(Math.max(...xs)).toBeGreaterThanOrEqual(900);
+    }
+  });
 });

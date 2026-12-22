@@ -151,6 +151,15 @@ export const credentials: readonly Credential[] = [
   },
 ];
 
+const emailChannel = contactChannels.find(({ id }) => id === "email");
+
+export const availability = {
+  roles: ["fullStack", "backEnd", "frontEnd"],
+  workModes: ["onSite", "hybrid", "remote"],
+  location: "Uberlândia, MG, Brasil",
+  contactHref: emailChannel?.href ?? "",
+} as const;
+
 export const engineeringProcessSteps = [
   "discovery",
   "requirements",

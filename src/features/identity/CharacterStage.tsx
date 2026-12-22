@@ -1,7 +1,6 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 
-import aliaMascot from "../../assets/characters/alia-mascot.png";
 import josianeCharacter from "../../assets/characters/josiane-character.png";
 
 export function CharacterStage() {
@@ -42,25 +41,6 @@ export function CharacterStage() {
         <div aria-hidden="true" className="character-stage__frame-marker">
           <span>FRAME // 01</span>
         </div>
-
-        <figure
-          aria-label={t("alia.mascotAriaLabel")}
-          className="character-stage__alia"
-          tabIndex={0}
-        >
-          <img
-            alt=""
-            className="character-stage__alia-image"
-            decoding="async"
-            draggable={false}
-            height="320"
-            src={aliaMascot}
-            width="320"
-          />
-          <figcaption className="character-stage__alia-label">
-            <strong>A.L.I.A.</strong>
-          </figcaption>
-        </figure>
       </div>
 
       <div aria-hidden="true" className="character-stage__bracket character-stage__bracket--top" />

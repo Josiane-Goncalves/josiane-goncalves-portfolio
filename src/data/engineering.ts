@@ -42,6 +42,9 @@ export const engineeringAreas = [
     technologies: [
       "Git",
       "GitHub",
+      "Claude Code",
+      "ChatGPT",
+      "Gemini",
       "Jest",
       "Vitest",
       "Testing Library",
@@ -70,7 +73,6 @@ export const engineeringAreas = [
 ] as const;
 
 export const systemOverview = [
-  { id: "interface", translationKey: "interface", valueKey: "ready" },
   { id: "languages", translationKey: "languages", valueKey: "bilingual" },
   { id: "missions", translationKey: "missions", valueKey: "threeProjects" },
   {
@@ -78,15 +80,4 @@ export const systemOverview = [
     translationKey: "engineering",
     valueKey: "matrixAndLog",
   },
-  { id: "character", translationKey: "character", valueKey: "integrated" },
-  { id: "contact", translationKey: "contact", valueKey: "available" },
-] as const;
-
-export const aliaWorkflows = [
-  { id: "technicalResearch", translationKey: "technicalResearch" },
-  { id: "documentation", translationKey: "documentation" },
-  { id: "tests", translationKey: "tests" },
-  { id: "errorInvestigation", translationKey: "errorInvestigation" },
-  { id: "alternativeAnalysis", translationKey: "alternativeAnalysis" },
-  { id: "implementation", translationKey: "implementation" },
 ] as const;

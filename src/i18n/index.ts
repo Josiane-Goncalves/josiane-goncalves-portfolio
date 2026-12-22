@@ -195,7 +195,7 @@ const resources = {
         processTitle: "Engineering Process",
         workflowTitle: "Engineering Workflow",
         workflowDescription:
-          "Parto do problema e do contexto de uso para definir requisitos, regras de negócio e critérios de aceitação. A implementação é conduzida em etapas pequenas, acompanhadas por testes, validação e documentação antes da entrega.",
+          "Parto do problema e do contexto de uso para definir requisitos, regras de negócio e critérios de aceitação. A implementação é conduzida em etapas pequenas, acompanhadas por testes, validação e documentação antes da entrega. Uso ferramentas de IA com papéis definidos: ChatGPT e Claude no refinamento de ideias e na revisão, Gemini na pesquisa e na documentação, e Claude Code na implementação em fatias pequenas. Eu defino o escopo, reviso cada fatia e só faço o commit depois dos testes e da minha aprovação.",
         incrementalTitle: "Desenvolvimento incremental",
         incrementalDescription:
           "Divido o desenvolvimento em entregas pequenas e verificáveis. Cada ciclo possui escopo e critérios de aceitação definidos; implemento, testo, valido o resultado e só então avanço para a próxima entrega.",
@@ -313,38 +313,39 @@ const resources = {
       systemStatus: {
         title: "VISÃO DO SISTEMA",
         items: {
-          interface: "Interface",
           languages: "Idiomas",
           missions: "Mission Files",
           engineering: "Engenharia",
-          character: "Personagem",
-          contact: "Contato",
         },
         values: {
-          ready: "Pronta",
           bilingual: "PT / EN",
           threeProjects: "03 projetos",
           matrixAndLog: "Matrix + Log",
-          integrated: "Integrada",
-          available: "Disponível",
         },
-      },
-
-      alia: {
-        title: "A.L.I.A.",
-        subsystem: "Subsistema de apoio à engenharia",
-        supportMode: "Apoio supervisionado",
-        fullName: "Assistente Lógica de Implementação e Apoio",
-        mascotAriaLabel:
-          "Representação da A.L.I.A., assistente de apoio ao desenvolvimento.",
-        description:
-          "IA aplicada ao desenvolvimento como apoio à pesquisa técnica, documentação, testes e investigação de erros.",
       },
 
       quickContact: {
         title: "ACESSO RÁPIDO",
         navigationLabel: "Acesso rápido",
         resumeLabel: "Currículo",
+      },
+
+      availability: {
+        title: "Disponibilidade",
+        rolesLabel: "Cargos",
+        workModesLabel: "Modalidade",
+        locationLabel: "Local",
+        contactLabel: "Entrar em contato",
+        roles: {
+          fullStack: "Desenvolvedora Full Stack",
+          backEnd: "Desenvolvedora Back-end",
+          frontEnd: "Desenvolvedora Front-end",
+        },
+        workModes: {
+          onSite: "Presencial",
+          hybrid: "Híbrido",
+          remote: "Remoto",
+        },
       },
 
       softSkills: {
@@ -603,7 +604,7 @@ const resources = {
         processTitle: "Engineering Process",
         workflowTitle: "Engineering Workflow",
         workflowDescription:
-          "I start from the problem and usage context to define requirements, business rules and acceptance criteria. Implementation is carried out in small steps, supported by testing, validation and documentation before delivery.",
+          "I start from the problem and usage context to define requirements, business rules and acceptance criteria. Implementation is carried out in small steps, supported by testing, validation and documentation before delivery. I use AI tools in defined roles: ChatGPT and Claude for refining ideas and reviewing, Gemini for research and documentation, and Claude Code for implementation in small slices. I define the scope, review each slice and only commit after the tests pass and I approve the change.",
         incrementalTitle: "Incremental Delivery",
         incrementalDescription:
           "I divide development into small, verifiable deliveries. Each cycle has a defined scope and acceptance criteria; I implement, test and validate the result before moving to the next delivery.",
@@ -721,38 +722,39 @@ const resources = {
       systemStatus: {
         title: "SYSTEM OVERVIEW",
         items: {
-          interface: "Interface",
           languages: "Languages",
           missions: "Mission Files",
           engineering: "Engineering",
-          character: "Character",
-          contact: "Contact",
         },
         values: {
-          ready: "Ready",
           bilingual: "PT / EN",
           threeProjects: "03 projects",
           matrixAndLog: "Matrix + Log",
-          integrated: "Integrated",
-          available: "Available",
         },
-      },
-
-      alia: {
-        title: "A.L.I.A.",
-        subsystem: "Engineering support subsystem",
-        supportMode: "Supervised support",
-        fullName: "Logical Implementation and Support Assistant",
-        mascotAriaLabel:
-          "Representation of A.L.I.A., development support assistant.",
-        description:
-          "AI used in development to support technical research, documentation, testing and error investigation.",
       },
 
       quickContact: {
         title: "QUICK ACCESS",
         navigationLabel: "Quick access",
         resumeLabel: "CV",
+      },
+
+      availability: {
+        title: "Availability",
+        rolesLabel: "Roles",
+        workModesLabel: "Work mode",
+        locationLabel: "Location",
+        contactLabel: "Get in touch",
+        roles: {
+          fullStack: "Full Stack Developer",
+          backEnd: "Back-end Developer",
+          frontEnd: "Front-end Developer",
+        },
+        workModes: {
+          onSite: "On-site",
+          hybrid: "Hybrid",
+          remote: "Remote",
+        },
       },
 
       softSkills: {

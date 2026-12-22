@@ -10,24 +10,24 @@ type AppShellProps = PropsWithChildren<{
   identity: ReactNode;
   characterStage: ReactNode;
   systemStatus: ReactNode;
-  alia: ReactNode;
   certifications: ReactNode;
   condition: ReactNode;
   clinicalSignal: ReactNode;
   quickContact: ReactNode;
   softSkills: ReactNode;
+  availability: ReactNode;
 }>;
 
 export function AppShell({
   identity,
   characterStage,
   systemStatus,
-  alia,
   certifications,
   condition,
   clinicalSignal,
   quickContact,
   softSkills,
+  availability,
   children,
 }: AppShellProps) {
   const { t } = useTranslation();
@@ -94,8 +94,8 @@ export function AppShell({
           >
             <div id="status">{systemStatus}</div>
             <div>{quickContact}</div>
-            <div id="alia">{alia}</div>
             <div>{softSkills}</div>
+            <div id="availability">{availability}</div>
           </aside>
         </section>
 

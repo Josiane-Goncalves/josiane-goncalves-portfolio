@@ -2,7 +2,6 @@ import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import i18n from "../../i18n";
-import { AliaModule } from "../alia/AliaModule";
 import { CertificationsPanel } from "../certifications/CertificationsPanel";
 import { EngineeringLog } from "./EngineeringLog";
 import { EngineeringMatrix } from "./EngineeringMatrix";
@@ -270,16 +269,38 @@ describe("engineering modules", () => {
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 
-  it("presents A.L.I.A. as concise implementation support", () => {
-    render(<AliaModule />);
+  it("describes AI tool roles inside the Engineering Workflow in PT and EN", async () => {
+    const { container, rerender } = render(<EngineeringProcess />);
 
-    expect(screen.getByText("Assistente Lógica de Implementação e Apoio")).toBeInTheDocument();
-    expect(screen.getByText(/IA aplicada ao desenvolvimento como apoio/)).toBeInTheDocument();
-    expect(screen.queryByText(/revisão humana/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/validação humana/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/decisão humana/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/chatbot/i)).not.toBeInTheDocument();
-    expect(screen.queryByText("Áreas de apoio")).not.toBeInTheDocument();
-    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(
+      container.querySelectorAll(".engineering-process__sections > section"),
+    ).toHaveLength(3);
+    expect(
+      screen.queryByRole("heading", { name: "IA com supervisão" }),
+    ).not.toBeInTheDocument();
+
+    const ptWorkflow = screen
+      .getByRole("heading", { level: 3, name: "Engineering Workflow" })
+      .closest("section") as HTMLElement;
+    expect(
+      within(ptWorkflow).getByText(
+        /Uso ferramentas de IA com papéis definidos: ChatGPT e Claude no refinamento de ideias e na revisão, Gemini na pesquisa e na documentação, e Claude Code na implementação em fatias pequenas\. Eu defino o escopo, reviso cada fatia e só faço o commit depois dos testes e da minha aprovação\.$/,
+      ),
+    ).toBeInTheDocument();
+
+    await i18n.changeLanguage("en");
+    rerender(<EngineeringProcess />);
+
+    const enWorkflow = screen
+      .getByRole("heading", { level: 3, name: "Engineering Workflow" })
+      .closest("section") as HTMLElement;
+    expect(
+      within(enWorkflow).getByText(
+        /I use AI tools in defined roles: ChatGPT and Claude for refining ideas and reviewing, Gemini for research and documentation, and Claude Code for implementation in small slices\. I define the scope, review each slice and only commit after the tests pass and I approve the change\.$/,
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: "Supervised AI" }),
+    ).not.toBeInTheDocument();
   });
 });
