@@ -21,7 +21,7 @@ export const engineeringAreas = [
   {
     id: "backend",
     translationKey: "backend",
-    technologies: ["Node.js"],
+    technologies: ["Node.js", "NestJS", "Prisma ORM"],
     capabilities: ["restApis", "frontendBackendIntegration", "validation"],
   },
   {
@@ -39,7 +39,13 @@ export const engineeringAreas = [
   {
     id: "engineering",
     translationKey: "engineering",
-    technologies: ["Git", "GitHub"],
+    technologies: [
+      "Git",
+      "GitHub",
+      "Jest",
+      "Vitest",
+      "Testing Library",
+    ],
     capabilities: [
       "requirements",
       "businessRules",
@@ -52,7 +58,13 @@ export const engineeringAreas = [
   {
     id: "delivery",
     translationKey: "delivery",
-    technologies: ["npm", "ESLint", "Vercel"],
+    technologies: [
+      "npm",
+      "ESLint",
+      "Docker",
+      "Docker Compose",
+      "Vercel",
+    ],
     capabilities: [],
   },
 ] as const;

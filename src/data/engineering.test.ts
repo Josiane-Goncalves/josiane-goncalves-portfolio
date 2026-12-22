@@ -52,6 +52,16 @@ describe("engineering data", () => {
     expect(
       engineeringAreas.find(({ id }) => id === "delivery")?.technologies,
     ).not.toContain("Linux");
+    expect(
+      engineeringAreas.find(({ id }) => id === "backend")?.technologies,
+    ).toEqual(["Node.js", "NestJS", "Prisma ORM"]);
+    expect(
+      engineeringAreas.find(({ id }) => id === "delivery")?.technologies,
+    ).toEqual(expect.arrayContaining(["Docker", "Docker Compose"]));
+    expect(
+      engineeringAreas.find(({ id }) => id === "engineering")?.technologies,
+    ).toEqual(expect.arrayContaining(["Jest", "Vitest", "Testing Library"]));
+    expectUnique(engineeringAreas.flatMap(({ technologies }) => technologies));
   });
 
   it("reports every currently available system module with a factual status", () => {
