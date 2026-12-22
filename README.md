@@ -1,4 +1,4 @@
-# Josiane Gonçalves — Software Developer Portfolio
+# Josiane Gonçalves — Full Stack Developer Portfolio
 
 Portfólio profissional desenvolvido como uma experiência interativa inspirada em interfaces HUD e sistemas de jogos, apresentando projetos, trajetória, competências técnicas e processo de desenvolvimento de software.
 
@@ -16,7 +16,7 @@ Portfólio profissional desenvolvido como uma experiência interativa inspirada 
 
 Desenvolvi este portfólio para apresentar mais do que uma lista de tecnologias. A proposta é mostrar como organizo o desenvolvimento de software desde a compreensão do problema e dos requisitos até a implementação, os testes, a documentação, a validação e a entrega incremental.
 
-A experiência também conecta minha trajetória em saúde e Engenharia Clínica ao desenvolvimento de software. Esse contexto orienta parte da linguagem visual e ajuda a explicar projetos como o PulseOps, voltado a operações com equipamentos médico-hospitalares.
+A experiência também conecta minha trajetória em saúde e Engenharia Clínica ao desenvolvimento de software. Esse contexto orienta parte da linguagem visual e ajuda a explicar projetos como o MedAsset, voltado à gestão de equipamentos médico-hospitalares.
 
 ## Conceito visual
 
@@ -43,23 +43,23 @@ Referências do universo de jogos contribuíram para a direção criativa, mas a
 
 ## Projetos em destaque
 
-### PulseOps
+### MedAsset
 
-Sistema direcionado à consulta e ao controle operacional de equipamentos médico-hospitalares.
+Aplicação full stack para cadastro e consulta de equipamentos médico-hospitalares, com rastreabilidade por número de série e patrimônio. Desenvolvida com React, TypeScript, NestJS, Prisma e PostgreSQL, com ambiente local em Docker Compose e testes com Jest, Supertest e Testing Library. Em desenvolvimento.
 
-**Repositório:** [Josiane-Goncalves/pulseops](https://github.com/Josiane-Goncalves/pulseops)
+**Repositório:** [Josiane-Goncalves/medasset](https://github.com/Josiane-Goncalves/medasset)
 
-### Prado em Dia
+### Nova Tech
 
-Portal de transparência e acompanhamento administrativo para condomínio de pequeno porte, criado para centralizar informações e apoiar o acompanhamento da gestão.
+Estudo conceitual de arquitetura AWS serverless para um e-commerce fictício, com CloudFront, S3, API Gateway, Lambda e DynamoDB, controles de segurança planejados e estimativa preliminar de custos na AWS Pricing Calculator. A infraestrutura não foi provisionada na AWS.
 
-**Repositório:** [Josiane-Goncalves/prado-em-dia](https://github.com/Josiane-Goncalves/prado-em-dia)
+**Repositório:** [Josiane-Goncalves/nova-tech-aws-architecture](https://github.com/Josiane-Goncalves/nova-tech-aws-architecture)
 
-### Ride Wars League
+### Portfólio
 
-Aplicação gamificada voltada ao ciclismo, com ranking, badges e desafios, explorando a evolução da experiência entre versões.
+Este portfólio: SPA bilíngue em React, TypeScript e Vite, com Tailwind CSS, i18next e testes com Vitest e Testing Library, publicada na Vercel.
 
-**Repositório:** [Josiane-Goncalves/ride-wars-league](https://github.com/Josiane-Goncalves/ride-wars-league)
+**Repositório:** [Josiane-Goncalves/josiane-goncalves-portfolio](https://github.com/Josiane-Goncalves/josiane-goncalves-portfolio)
 
 ## Tecnologias utilizadas
 
@@ -134,7 +134,7 @@ Não existem API, backend, banco de dados ou microsserviços na arquitetura dest
 ## Estrutura do projeto
 
 ```text
-portfolioJosiane/
+josiane-goncalves-portfolio/
 ├── public/
 │   ├── cv/
 │   ├── images/
@@ -189,10 +189,10 @@ O deploy de produção foi realizado manualmente pelo Vercel CLI. Este README n�
 ## Autoria
 
 **Josiane Gonçalves**<br />
-Desenvolvedora de Software Júnior
+Desenvolvedora Full Stack
 
 - [GitHub](https://github.com/Josiane-Goncalves)
-- [LinkedIn](https://www.linkedin.com/in/josianecgoncalves)
+- [LinkedIn](https://www.linkedin.com/in/josianecgoncalves/)
 - [Portfólio](https://josiane-goncalves-portfolio.vercel.app/)
 
 ## Créditos
