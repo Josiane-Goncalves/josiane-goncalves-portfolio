@@ -23,8 +23,11 @@
   --color-danger: #f87171;
   --color-focus: #99f6e4;
 
-  /* Fallbacks for the approved Rajdhani and Share Tech Mono families. */
-  --font-display: "Arial Narrow", "Roboto Condensed", "Segoe UI", sans-serif;
+  /* Typography. --font-display: Rajdhani with condensed fallbacks (headings).
+     --font-technical: system mono fallbacks for Share Tech Mono.
+     Share Tech Mono (--font-terminal) and Cinzel (--font-brand, main name only)
+     are layered on top of these in global.css. */
+  --font-display: "Rajdhani", "Arial Narrow", "Roboto Condensed", "Segoe UI", sans-serif;
   --font-interface: Inter, "Segoe UI", Roboto, Arial, sans-serif;
   --font-technical: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
