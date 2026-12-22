@@ -86,33 +86,57 @@ const resources = {
           deploy: "Deploy",
         },
         items: {
-          pulseOps: {
-            title: "PulseOps",
+          medAsset: {
+            title: "MedAsset",
             summary:
-              "Sistema de controle operacional de equipamentos médico-hospitalares.",
+              "Aplicação full stack para cadastro e consulta de equipamentos médico-hospitalares, com rastreabilidade por número de série e patrimônio.",
             sections: {
               context:
-                "Projeto direcionado à consulta e ao controle operacional de equipamentos médico-hospitalares.",
+                "Projeto inspirado em rotinas reais de engenharia clínica, em que a identificação e o controle de equipamentos sustentam a confiabilidade dos registros.",
               problem:
-                "O problema abordado está relacionado à consulta e ao controle operacional desses equipamentos.",
+                "Registros de equipamentos precisam de identificação única e dados consistentes: duplicidades de número de série ou patrimônio comprometem a rastreabilidade dos ativos.",
+              solution:
+                "Cadastro, listagem, consulta de detalhes, edição e exclusão com confirmação. Número de série é obrigatório e único; patrimônio é opcional e único quando informado.",
+              architecture:
+                "Frontend em React e TypeScript consumindo uma API NestJS organizada em controller, service e repository. As regras de negócio ficam no service, a persistência usa Prisma com PostgreSQL e constraints de unicidade no banco, e o ambiente local sobe com Docker Compose.",
+              testing:
+                "Testes de regras de negócio, persistência e contrato HTTP com Jest e Supertest, e testes de interface com Testing Library.",
+              learnings:
+                "Separar responsabilidades de forma proporcional ao escopo, validar entradas também no backend e traduzir conflitos de unicidade e registros inexistentes em respostas HTTP adequadas (400, 404 e 409). Próximas evoluções: busca e filtros, histórico de manutenção, autenticação com perfis de acesso e pipeline de CI.",
             },
           },
-          pradoEmDia: {
-            title: "Prado em Dia",
+          novaTech: {
+            title: "Nova Tech",
             summary:
-              "Portal de transparência e acompanhamento administrativo para condomínio de pequeno porte.",
+              "Estudo conceitual de arquitetura AWS serverless para um e-commerce fictício, com foco em CDN, segurança, escalabilidade e custos.",
             sections: {
               context:
-                "Condomínio de pequeno porte com necessidade de centralizar informações administrativas e acompanhar sua gestão.",
+                "Estudo individual que evoluiu de um trabalho acadêmico da Escola da Nuvem, durante a preparação para a certificação AWS Certified Solutions Architect – Associate.",
+              problem:
+                "Uma plataforma de e-commerce fictícia, com público concentrado no Brasil, precisa entregar conteúdo com baixa latência e atender operações dinâmicas dentro de um orçamento máximo de US$ 500/mês.",
+              solution:
+                "Arquitetura que separa o conteúdo estático das operações dinâmicas, documentada com requisitos, decisões técnicas e uma estimativa preliminar de US$ 85,49/mês na AWS Pricing Calculator. A infraestrutura não foi provisionada na AWS.",
+              architecture:
+                "CloudFront distribui os arquivos de um bucket S3 privado com Origin Access Control; API Gateway, Lambda e DynamoDB On-Demand atendem as operações dinâmicas na região sa-east-1. O diagrama foi elaborado no draw.io.",
+              security:
+                "Controles planejados em camadas: bucket S3 sem acesso público com OAC, HTTPS, Web ACLs do AWS WAF para CloudFront e API Gateway, autenticação com Cognito e permissões IAM de menor privilégio. Os controles foram projetados e documentados, mas não implementados nem testados em uma conta AWS.",
+              learnings:
+                "Justificar cada serviço a partir de requisitos de negócio, aplicar o modelo de responsabilidade compartilhada e reconhecer as limitações de uma estimativa de custos feita sem implantação real.",
             },
           },
-          rideWarsLeague: {
-            title: "Ride Wars League",
+          portfolio: {
+            title: "Portfólio",
             summary:
-              "Aplicação gamificada voltada ao ciclismo, com ranking, badges e desafios.",
+              "Portfólio pessoal bilíngue, publicado na Vercel, que reúne trajetória, formação e projetos.",
             sections: {
               context:
-                "Projeto de produto gamificado aplicado ao ciclismo e à evolução da experiência entre versões.",
+                "Portfólio que conecta minha trajetória em saúde e engenharia clínica ao desenvolvimento de software, reunindo experiência, formação e projetos.",
+              solution:
+                "Aplicação de página única com conteúdo em português e inglês, em que cada projeto exibe apenas as seções e os links confirmados. A versão em produção está publicada na Vercel.",
+              frontend:
+                "Construído com React, TypeScript e Vite, com estilos em Tailwind CSS e CSS próprio, e textos centralizados no i18next para alternar entre PT e EN.",
+              testing:
+                "Testes com Vitest e Testing Library verificam a integridade dos dados dos projetos, a navegação do carrossel, os nomes acessíveis dos links e a disponibilidade dos textos nos dois idiomas.",
             },
           },
         },
@@ -187,7 +211,7 @@ const resources = {
             role: "Auxiliar Técnico em Equipamentos Médicos",
             period: "abr/2020 — atual",
             summary:
-              "Instalação e suporte técnico, diagnóstico inicial de falhas, acompanhamento de equipamentos, orientação de usuários, registros, controle de movimentação e rastreabilidade. O conhecimento desse domínio contribuiu para identificar o problema que originou o PulseOps.",
+              "Instalação e suporte técnico, diagnóstico inicial de falhas, acompanhamento de equipamentos, orientação de usuários, registros, controle de movimentação e rastreabilidade. O conhecimento desse domínio inspirou o desenvolvimento do MedAsset.",
           },
           umc: {
             track: "Critical Operations",
@@ -470,33 +494,57 @@ const resources = {
           deploy: "Deployment",
         },
         items: {
-          pulseOps: {
-            title: "PulseOps",
+          medAsset: {
+            title: "MedAsset",
             summary:
-              "Operational control system for medical and hospital equipment.",
+              "Full stack application for registering and consulting medical and hospital equipment, with traceability by serial number and asset tag.",
             sections: {
               context:
-                "Project focused on consulting and operational control of medical and hospital equipment.",
+                "Project inspired by real clinical engineering routines, where equipment identification and control underpin reliable records.",
               problem:
-                "The addressed problem relates to consulting and operational control of this equipment.",
+                "Equipment records need unique identification and consistent data: duplicate serial numbers or asset tags compromise asset traceability.",
+              solution:
+                "Create, list, view details, edit and delete with confirmation. The serial number is required and unique; the asset tag is optional and unique when provided.",
+              architecture:
+                "A React and TypeScript frontend consumes a NestJS API organized into controller, service and repository. Business rules live in the service, persistence uses Prisma with PostgreSQL and database uniqueness constraints, and the local environment runs with Docker Compose.",
+              testing:
+                "Business rule, persistence and HTTP contract tests with Jest and Supertest, and UI tests with Testing Library.",
+              learnings:
+                "Separating responsibilities in proportion to the scope, validating input on the backend as well, and translating uniqueness conflicts and missing records into proper HTTP responses (400, 404 and 409). Next steps: search and filters, maintenance history, authentication with access profiles and a CI pipeline.",
             },
           },
-          pradoEmDia: {
-            title: "Prado em Dia",
+          novaTech: {
+            title: "Nova Tech",
             summary:
-              "Transparency and administrative tracking portal for a small condominium.",
+              "Conceptual AWS serverless architecture study for a fictional e-commerce platform, focused on CDN, security, scalability and cost.",
             sections: {
               context:
-                "A small condominium needs to centralize administrative information and track its management.",
+                "Individual study that evolved from an Escola da Nuvem academic project, during preparation for the AWS Certified Solutions Architect – Associate certification.",
+              problem:
+                "A fictional e-commerce platform, with an audience concentrated in Brazil, needs to deliver content with low latency and handle dynamic operations within a maximum budget of US$ 500/month.",
+              solution:
+                "An architecture that separates static content from dynamic operations, documented with requirements, technical decisions and a preliminary estimate of US$ 85.49/month in the AWS Pricing Calculator. The infrastructure was not provisioned on AWS.",
+              architecture:
+                "CloudFront serves files from a private S3 bucket using Origin Access Control; API Gateway, Lambda and DynamoDB On-Demand handle dynamic operations in the sa-east-1 region. The diagram was built in draw.io.",
+              security:
+                "Layered controls planned: S3 bucket without public access using OAC, HTTPS, AWS WAF Web ACLs for CloudFront and API Gateway, Cognito authentication and least-privilege IAM permissions. The controls were designed and documented, but not implemented or tested in an AWS account.",
+              learnings:
+                "Justifying each service from business requirements, applying the shared responsibility model and recognizing the limits of a cost estimate made without a real deployment.",
             },
           },
-          rideWarsLeague: {
-            title: "Ride Wars League",
+          portfolio: {
+            title: "Portfolio",
             summary:
-              "Gamified cycling application featuring rankings, badges and challenges.",
+              "Bilingual personal portfolio, deployed on Vercel, bringing together career path, education and projects.",
             sections: {
               context:
-                "A gamified cycling product exploring how the experience evolves between versions.",
+                "Portfolio connecting my background in healthcare and clinical engineering to software development, bringing together experience, education and projects.",
+              solution:
+                "Single-page application with content in Portuguese and English, where each project shows only confirmed sections and links. The production version is deployed on Vercel.",
+              frontend:
+                "Built with React, TypeScript and Vite, styled with Tailwind CSS and custom CSS, with text centralized in i18next to switch between PT and EN.",
+              testing:
+                "Vitest and Testing Library tests check project data integrity, carousel navigation, accessible link names and text availability in both languages.",
             },
           },
         },
@@ -571,7 +619,7 @@ const resources = {
             role: "Medical Equipment Technical Assistant",
             period: "Apr/2020 — present",
             summary:
-              "Technical installation and support, initial failure diagnosis, equipment monitoring, user guidance, records, movement control and traceability. Knowledge of this domain contributed to identifying the problem that originated PulseOps.",
+              "Technical installation and support, initial failure diagnosis, equipment monitoring, user guidance, records, movement control and traceability. Knowledge of this domain inspired the development of MedAsset.",
           },
           umc: {
             track: "Critical Operations",

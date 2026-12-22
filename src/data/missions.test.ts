@@ -7,9 +7,9 @@ describe("mission data", () => {
   it("publishes exactly the three approved missions with stable IDs", () => {
     expect(missions).toHaveLength(3);
     expect(missions.map(({ id }) => id)).toEqual([
-      "pulseops",
-      "prado-em-dia",
-      "ride-wars-league",
+      "medasset",
+      "nova-tech",
+      "portfolio",
     ]);
     expect(missions.map(({ code }) => code)).toEqual([
       "MISSION 001",
@@ -59,11 +59,33 @@ describe("mission data", () => {
     expect(
       Object.fromEntries(missions.map(({ id, repositoryUrl }) => [id, repositoryUrl])),
     ).toEqual({
-      pulseops: "https://github.com/Josiane-Goncalves/pulseops",
-      "prado-em-dia": "https://github.com/Josiane-Goncalves/prado-em-dia",
-      "ride-wars-league": "https://github.com/Josiane-Goncalves/ride-wars-league",
+      medasset: "https://github.com/Josiane-Goncalves/medasset",
+      "nova-tech":
+        "https://github.com/Josiane-Goncalves/nova-tech-aws-architecture",
+      portfolio:
+        "https://github.com/Josiane-Goncalves/josiane-goncalves-portfolio",
     });
     expect(missions.every(({ repositoryUrl }) => Boolean(repositoryUrl))).toBe(true);
+  });
+
+  it("publishes a live URL only for the deployed portfolio", () => {
+    expect(
+      Object.fromEntries(missions.map(({ id, liveUrl }) => [id, liveUrl])),
+    ).toEqual({
+      medasset: undefined,
+      "nova-tech": undefined,
+      portfolio: "https://josiane-goncalves-portfolio.vercel.app/",
+    });
+  });
+
+  it("assigns the confirmed status to each project", () => {
+    expect(
+      Object.fromEntries(missions.map(({ id, status }) => [id, status])),
+    ).toEqual({
+      medasset: "inDevelopment",
+      "nova-tech": "caseStudy",
+      portfolio: "operational",
+    });
   });
 
   it("references available mission content in both languages", () => {

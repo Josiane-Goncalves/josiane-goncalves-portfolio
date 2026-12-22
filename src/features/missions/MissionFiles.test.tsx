@@ -35,7 +35,7 @@ describe("MissionFiles", () => {
 
     expect(indexEntries).toHaveLength(3);
     expect(carouselArticles).toHaveLength(3);
-    for (const title of ["PulseOps", "Prado em Dia", "Ride Wars League"]) {
+    for (const title of ["MedAsset", "Nova Tech", "Portfólio"]) {
       expect(
         within(getMissionIndex()).getByText(title),
       ).toBeInTheDocument();
@@ -47,7 +47,7 @@ describe("MissionFiles", () => {
   it("starts with Mission 001 selected without opening its detail", () => {
     const { container } = render(<MissionFiles />);
 
-    expectSelectedMission("MISSION 001", "PulseOps", "01 / 03");
+    expectSelectedMission("MISSION 001", "MedAsset", "01 / 03");
     const missionMeter = container.querySelector("[data-mission-meter]");
 
     expect(missionMeter).toHaveAttribute("aria-hidden", "true");
@@ -56,7 +56,7 @@ describe("MissionFiles", () => {
     expect(missionMeter).not.toHaveAttribute("aria-valuenow");
     expect(missionMeter).not.toHaveAttribute("aria-valuemax");
     expect(
-      screen.queryByRole("region", { name: "Arquivo da missão PulseOps" }),
+      screen.queryByRole("region", { name: "Arquivo da missão MedAsset" }),
     ).not.toBeInTheDocument();
   });
 
@@ -66,7 +66,7 @@ describe("MissionFiles", () => {
 
     await user.click(screen.getByRole("button", { name: "Próxima missão" }));
 
-    expectSelectedMission("MISSION 002", "Prado em Dia", "02 / 03");
+    expectSelectedMission("MISSION 002", "Nova Tech", "02 / 03");
     expect(container.querySelector("[data-mission-meter]")).toHaveAttribute(
       "data-position",
       "2",
@@ -79,7 +79,7 @@ describe("MissionFiles", () => {
 
     await user.click(screen.getByRole("button", { name: "Missão anterior" }));
 
-    expectSelectedMission("MISSION 003", "Ride Wars League", "03 / 03");
+    expectSelectedMission("MISSION 003", "Portfólio", "03 / 03");
   });
 
   it("wraps Mission 003 to Mission 001 with Next", async () => {
@@ -88,12 +88,12 @@ describe("MissionFiles", () => {
 
     await user.click(
       within(getCarousel()).getByRole("button", {
-        name: "Selecionar missão Ride Wars League",
+        name: "Selecionar missão Portfólio",
       }),
     );
     await user.click(screen.getByRole("button", { name: "Próxima missão" }));
 
-    expectSelectedMission("MISSION 001", "PulseOps", "01 / 03");
+    expectSelectedMission("MISSION 001", "MedAsset", "01 / 03");
   });
 
   it("rotates directly to a mission selected from the carousel", async () => {
@@ -102,11 +102,11 @@ describe("MissionFiles", () => {
 
     await user.click(
       within(getCarousel()).getByRole("button", {
-        name: "Selecionar missão Ride Wars League",
+        name: "Selecionar missão Portfólio",
       }),
     );
 
-    expectSelectedMission("MISSION 003", "Ride Wars League", "03 / 03");
+    expectSelectedMission("MISSION 003", "Portfólio", "03 / 03");
   });
 
   it("opens the selected file and preserves selection after closing", async () => {
@@ -115,27 +115,27 @@ describe("MissionFiles", () => {
 
     await user.click(
       within(getCarousel()).getByRole("button", {
-        name: "Selecionar missão Prado em Dia",
+        name: "Selecionar missão Nova Tech",
       }),
     );
     await user.click(
       within(getCarousel()).getByRole("button", {
-        name: "Abrir arquivo Prado em Dia",
+        name: "Abrir arquivo Nova Tech",
       }),
     );
 
     expect(
-      screen.getByRole("region", { name: "Arquivo da missão Prado em Dia" }),
+      screen.getByRole("region", { name: "Arquivo da missão Nova Tech" }),
     ).toBeInTheDocument();
 
     await user.click(
-      screen.getByRole("button", { name: "Fechar arquivo Prado em Dia" }),
+      screen.getByRole("button", { name: "Fechar arquivo Nova Tech" }),
     );
 
-    expectSelectedMission("MISSION 002", "Prado em Dia", "02 / 03");
+    expectSelectedMission("MISSION 002", "Nova Tech", "02 / 03");
     expect(
       within(getCarousel()).getByRole("button", {
-        name: "Abrir arquivo Prado em Dia",
+        name: "Abrir arquivo Nova Tech",
       }),
     ).toHaveFocus();
   });
@@ -146,28 +146,30 @@ describe("MissionFiles", () => {
 
     await user.click(
       within(getCarousel()).getByRole("button", {
-        name: "Abrir arquivo PulseOps",
+        name: "Abrir arquivo MedAsset",
       }),
     );
     const detail = screen.getByRole("region", {
-      name: "Arquivo da missão PulseOps",
+      name: "Arquivo da missão MedAsset",
     });
 
     expect(
       within(detail).getByRole("heading", { name: "Contexto" }),
     ).toBeInTheDocument();
+    for (const heading of ["Problema", "Solução", "Arquitetura", "Testes", "Aprendizados"]) {
+      expect(
+        within(detail).getByRole("heading", { name: heading }),
+      ).toBeInTheDocument();
+    }
     expect(
-      within(detail).queryByRole("heading", { name: "Arquitetura" }),
-    ).not.toBeInTheDocument();
-    expect(
-      within(detail).queryByRole("heading", { name: "Tecnologias" }),
+      within(detail).queryByRole("heading", { name: "Segurança" }),
     ).not.toBeInTheDocument();
     const repository = within(detail).getByRole("link", {
       name: "Ver repositório",
     });
     expect(repository).toHaveAttribute(
       "href",
-      "https://github.com/Josiane-Goncalves/pulseops",
+      "https://github.com/Josiane-Goncalves/medasset",
     );
     expect(repository).toHaveAttribute("target", "_blank");
     expect(repository).toHaveAttribute("rel", "noopener noreferrer");

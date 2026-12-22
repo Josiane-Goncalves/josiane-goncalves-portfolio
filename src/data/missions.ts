@@ -28,9 +28,9 @@ export const missionSectionKeys = [
 export type MissionStatus = (typeof missionStatuses)[number];
 export type MissionSectionKey = (typeof missionSectionKeys)[number];
 export type MissionTranslationKey =
-  | "pulseOps"
-  | "pradoEmDia"
-  | "rideWarsLeague";
+  | "medAsset"
+  | "novaTech"
+  | "portfolio";
 
 export type MissionVersion = {
   id: string;
@@ -53,30 +53,73 @@ export type Mission = {
 
 export const missions: readonly Mission[] = [
   {
-    id: "pulseops",
-    slug: "pulseops",
+    id: "medasset",
+    slug: "medasset",
     code: "MISSION 001",
-    translationKey: "pulseOps",
-    technologies: [],
-    sections: ["context", "problem"],
-    repositoryUrl: "https://github.com/Josiane-Goncalves/pulseops",
+    translationKey: "medAsset",
+    status: "inDevelopment",
+    technologies: [
+      "React",
+      "TypeScript",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Docker",
+      "Jest",
+    ],
+    sections: [
+      "context",
+      "problem",
+      "solution",
+      "architecture",
+      "testing",
+      "learnings",
+    ],
+    repositoryUrl: "https://github.com/Josiane-Goncalves/medasset",
   },
   {
-    id: "prado-em-dia",
-    slug: "prado-em-dia",
+    id: "nova-tech",
+    slug: "nova-tech",
     code: "MISSION 002",
-    translationKey: "pradoEmDia",
-    technologies: [],
-    sections: ["context"],
-    repositoryUrl: "https://github.com/Josiane-Goncalves/prado-em-dia",
+    translationKey: "novaTech",
+    status: "caseStudy",
+    technologies: [
+      "AWS",
+      "CloudFront",
+      "S3",
+      "API Gateway",
+      "Lambda",
+      "DynamoDB",
+      "draw.io",
+    ],
+    sections: [
+      "context",
+      "problem",
+      "solution",
+      "architecture",
+      "security",
+      "learnings",
+    ],
+    repositoryUrl:
+      "https://github.com/Josiane-Goncalves/nova-tech-aws-architecture",
   },
   {
-    id: "ride-wars-league",
-    slug: "ride-wars-league",
+    id: "portfolio",
+    slug: "portfolio",
     code: "MISSION 003",
-    translationKey: "rideWarsLeague",
-    technologies: [],
-    sections: ["context"],
-    repositoryUrl: "https://github.com/Josiane-Goncalves/ride-wars-league",
+    translationKey: "portfolio",
+    status: "operational",
+    technologies: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vite",
+      "i18next",
+      "Vitest",
+    ],
+    sections: ["context", "solution", "frontend", "testing"],
+    repositoryUrl:
+      "https://github.com/Josiane-Goncalves/josiane-goncalves-portfolio",
+    liveUrl: "https://josiane-goncalves-portfolio.vercel.app/",
   },
 ];
