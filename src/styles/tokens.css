@@ -2,26 +2,26 @@
   color-scheme: dark;
 
   /* Semantic color system */
-  --color-background: #040706;
-  --color-surface: #090e0b;
-  --color-surface-elevated: #101713;
-  --color-surface-translucent: rgb(9 14 11 / 94%);
-  --color-border: #536158;
-  --color-border-muted: #2e3932;
+  --color-background: #060c17;
+  --color-surface: #0a1424;
+  --color-surface-elevated: #0f1f35;
+  --color-surface-translucent: rgb(10 20 36 / 94%);
+  --color-border: #2f5570;
+  --color-border-muted: #1a3046;
 
-  --color-system: #9dcc50;
-  --color-system-bright: #c7eb7b;
-  --color-interface: #63aebd;
-  --color-interface-bright: #a6d6de;
-  --color-mission: #d6a64d;
-  --color-mission-bright: #f1ca79;
-  --color-ai: #a38bd8;
-  --color-ai-bright: #cbb9ef;
+  --color-system: #5eead4;
+  --color-system-bright: #99f6e4;
+  --color-interface: #38bdf8;
+  --color-interface-bright: #bae6fd;
+  --color-mission: #a3e635;
+  --color-mission-bright: #d9f99d;
+  --color-ai: #a78bfa;
+  --color-ai-bright: #c4b5fd;
 
-  --color-text: #edf2eb;
-  --color-text-muted: #a6b0a8;
-  --color-danger: #e27568;
-  --color-focus: #d6f58e;
+  --color-text: #e6f1f5;
+  --color-text-muted: #94a8bb;
+  --color-danger: #f87171;
+  --color-focus: #99f6e4;
 
   /* Fallbacks for the approved Rajdhani and Share Tech Mono families. */
   --font-display: "Arial Narrow", "Roboto Condensed", "Segoe UI", sans-serif;
