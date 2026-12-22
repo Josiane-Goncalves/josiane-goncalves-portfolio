@@ -16,7 +16,7 @@ describe("IdentityBrief", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "JOSIANE GONÇALVES" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Desenvolvedora de Software Júnior")).toBeInTheDocument();
+    expect(screen.getByText("Desenvolvedora Full Stack")).toBeInTheDocument();
     expect(screen.getByText("Olá, eu sou a Josiane.")).toBeInTheDocument();
     expect(
       screen.getByText(/Minha trajetória une saúde, Engenharia Clínica/),

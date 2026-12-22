@@ -12,7 +12,7 @@ const resources = {
       },
 
       profile: {
-        role: "Desenvolvedora de Software Júnior",
+        role: "Desenvolvedora Full Stack",
         greeting: "Olá, eu sou a Josiane.",
         trajectory:
           "Minha trajetória une saúde, Engenharia Clínica e desenvolvimento de software. Depois de anos trabalhando com pessoas, equipamentos e processos críticos, passei a transformar problemas reais em soluções digitais.",
@@ -420,7 +420,7 @@ const resources = {
       },
 
       profile: {
-        role: "Junior Software Developer",
+        role: "Full Stack Developer",
         greeting: "Hello, I'm Josiane.",
         trajectory:
           "My journey combines healthcare, Clinical Engineering and software development. After years working with people, equipment and critical processes, I began turning real-world problems into digital solutions.",
