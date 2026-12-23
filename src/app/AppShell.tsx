@@ -46,9 +46,6 @@ export function AppShell({
         className="system-header"
       >
         <span className="system-header__brand">JOSIANE.G.DEV</span>
-        <span className="system-header__interface">
-          {t("shell.systemInterface")}
-        </span>
         <div className="system-header__operations">
           <span className="system-header__online">
             <span aria-hidden="true" />
