@@ -111,7 +111,7 @@ const resources = {
               "Estudo conceitual de arquitetura AWS serverless para um e-commerce fictício, com foco em CDN, segurança, escalabilidade e custos.",
             sections: {
               context:
-                "Estudo individual que evoluiu de um trabalho acadêmico da Escola da Nuvem, durante a preparação para a certificação AWS Certified Solutions Architect – Associate.",
+                "Estudo individual que começou como um trabalho acadêmico da Escola da Nuvem, durante a preparação para a certificação AWS Certified Cloud Practitioner, e evoluiu depois como estudo independente.",
               problem:
                 "Uma plataforma de e-commerce fictícia, com público concentrado no Brasil, precisa entregar conteúdo com baixa latência e atender operações dinâmicas dentro de um orçamento máximo de US$ 500/mês.",
               solution:
@@ -388,7 +388,6 @@ const resources = {
 
       shell: {
         systemHeader: "Cabeçalho do sistema",
-        systemInterface: "Interface de operações de software",
         primaryWorkspace: "Interface operacional principal",
         systemModules: "Módulos do sistema",
         primaryNavigation: "Navegação principal",
@@ -520,7 +519,7 @@ const resources = {
               "Conceptual AWS serverless architecture study for a fictional e-commerce platform, focused on CDN, security, scalability and cost.",
             sections: {
               context:
-                "Individual study that evolved from an Escola da Nuvem academic project, during preparation for the AWS Certified Solutions Architect – Associate certification.",
+                "Individual study that began as an Escola da Nuvem academic project, during preparation for the AWS Certified Cloud Practitioner certification, and later evolved as independent study.",
               problem:
                 "A fictional e-commerce platform, with an audience concentrated in Brazil, needs to deliver content with low latency and handle dynamic operations within a maximum budget of US$ 500/month.",
               solution:
@@ -797,7 +796,6 @@ const resources = {
 
       shell: {
         systemHeader: "System header",
-        systemInterface: "Software operations interface",
         primaryWorkspace: "Primary operations interface",
         systemModules: "System modules",
         primaryNavigation: "Primary navigation",
