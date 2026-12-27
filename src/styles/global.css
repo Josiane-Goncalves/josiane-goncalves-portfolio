@@ -3508,22 +3508,22 @@
   }
 
   .mission-files__workspace {
-    min-height: 510px;
+    min-height: 556px;
   }
 
   .mission-carousel {
     --mission-carousel-radius: clamp(140px, 44vw, 188px);
 
-    min-height: 480px;
+    min-height: 526px;
   }
 
   .mission-carousel__viewport {
-    min-height: 384px;
+    min-height: 430px;
   }
 
   .mission-carousel__scene {
-    width: min(76vw, 286px);
-    height: 306px;
+    width: min(calc(100% - 64px), 286px);
+    height: 346px;
   }
 
   .mission-carousel__select {
