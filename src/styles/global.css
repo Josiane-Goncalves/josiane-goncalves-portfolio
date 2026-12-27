@@ -3461,22 +3461,22 @@
   }
 
   .mission-files__workspace {
-    min-height: 500px;
+    min-height: 600px;
   }
 
   .mission-carousel {
     --mission-carousel-radius: clamp(190px, 28vw, 250px);
 
-    min-height: 460px;
+    min-height: 560px;
   }
 
   .mission-carousel__viewport {
-    min-height: 350px;
+    min-height: 470px;
   }
 
   .mission-carousel__scene {
     width: clamp(280px, 44vw, 340px);
-    height: 300px;
+    height: 360px;
   }
 }
 
@@ -3508,22 +3508,22 @@
   }
 
   .mission-files__workspace {
-    min-height: 420px;
+    min-height: 510px;
   }
 
   .mission-carousel {
     --mission-carousel-radius: clamp(140px, 44vw, 188px);
 
-    min-height: 390px;
+    min-height: 480px;
   }
 
   .mission-carousel__viewport {
-    min-height: 290px;
+    min-height: 384px;
   }
 
   .mission-carousel__scene {
     width: min(76vw, 286px);
-    height: 264px;
+    height: 306px;
   }
 
   .mission-carousel__select {
