@@ -27,12 +27,14 @@ Referências do universo de jogos contribuíram para a direção criativa, mas a
 ### Elementos da experiência
 
 - **Character Stage:** área central dedicada à representação de Josiane e à composição principal.
+- **Sinal Clínico:** painel que conecta a experiência em saúde à engenharia de software.
 - **Mission Files:** arquivo interativo para navegar pelos projetos em destaque e consultar seus registros.
 - **Engineering Matrix:** tecnologias e áreas de atuação organizadas sem percentuais arbitrários.
 - **Engineering Log:** trajetória profissional relacionada a ambientes, processos e decisões críticas.
-- **Engineering Process:** fluxo de descoberta, requisitos, implementação, testes, validação, documentação e entrega, com ferramentas de IA em papéis definidos (ChatGPT e Claude no refinamento e na revisão, Gemini na pesquisa e na documentação, Claude Code na implementação em fatias pequenas), sempre com escopo definido por mim, revisão de cada fatia e commit só depois dos testes e da minha aprovação.
+- **Engineering Process:** fluxo de descoberta, requisitos, implementação, testes, validação, documentação e entrega, com ferramentas de IA em papéis definidos e revisão humana de cada etapa.
 - **Formação & Certificações:** formação acadêmica, certificação e treinamentos complementares.
 - **Soft Skills:** competências comportamentais apresentadas como sinais visuais, sem métricas inventadas.
+- **Disponibilidade:** cargos de interesse, modalidade, local e contato direto.
 - **Contact HUD:** canais profissionais e acesso ao currículo.
 - **Português e English:** conteúdo internacionalizado com persistência da preferência de idioma.
 
@@ -46,7 +48,7 @@ Aplicação full stack para cadastro e consulta de equipamentos médico-hospital
 
 ### Nova Tech
 
-Estudo conceitual de arquitetura AWS serverless para um e-commerce fictício, com CloudFront, S3, API Gateway, Lambda e DynamoDB, controles de segurança planejados e estimativa preliminar de custos na AWS Pricing Calculator. A infraestrutura não foi provisionada na AWS.
+Estudo conceitual de arquitetura AWS serverless para um e-commerce fictício, com CloudFront, S3, API Gateway, Lambda e DynamoDB, controles de segurança planejados e estimativa preliminar de custos na AWS Pricing Calculator. A infraestrutura não foi provisionada na AWS. Começou como trabalho acadêmico da Escola da Nuvem, durante a preparação para a AWS Certified Cloud Practitioner, e evoluiu como estudo independente.
 
 **Repositório:** [Josiane-Goncalves/nova-tech-aws-architecture](https://github.com/Josiane-Goncalves/nova-tech-aws-architecture)
 
@@ -68,13 +70,11 @@ Este portfólio: SPA bilíngue em React, TypeScript e Vite, com Tailwind CSS, i1
 | Internacionalização | i18next e react-i18next |
 | Testes | Vitest, jsdom, React Testing Library, user-event e jest-dom |
 
-Este repositório contém uma SPA executada no navegador. Ele não implementa API própria, backend ou banco de dados.
+Este repositório contém uma SPA executada no navegador, sem backend ou banco de dados.
 
 ### Tecnologias apresentadas no perfil
 
 `React • TypeScript • Node.js • APIs • PostgreSQL`
-
-Essa lista comunica a stack profissional apresentada por Josiane e não deve ser interpretada como a arquitetura interna desta SPA.
 
 ## Engenharia e qualidade
 
@@ -90,7 +90,7 @@ As validações de release incluem:
 - `robots.txt` e favicon;
 - otimização dos assets visuais utilizados pela interface.
 
-Não há afirmação de cobertura total ou ausência de bugs: os testes se concentram nos contratos relevantes para evolução segura do produto.
+Os testes se concentram nos contratos relevantes para evoluir o projeto com segurança.
 
 ## Acessibilidade
 
@@ -105,7 +105,7 @@ O projeto inclui cuidados de acessibilidade confirmados no código:
 - contraste definido por tokens semânticos;
 - tratamento de `prefers-reduced-motion`, reduzindo movimento decorativo sem ocultar conteúdo ou remover funcionalidade.
 
-Esses recursos representam cuidados implementados no projeto, não uma declaração de conformidade formal com um nível específico da WCAG.
+Esses cuidados não representam conformidade formal com um nível da WCAG.
 
 ## Internacionalização
 
@@ -123,8 +123,6 @@ flowchart TD
     Components --> Data[Dados estáticos]
     Components --> Assets[Assets visuais]
 ```
-
-Não existem API, backend, banco de dados ou microsserviços na arquitetura deste portfólio.
 
 ## Estrutura do projeto
 
@@ -175,11 +173,9 @@ O Vite exibirá no terminal o endereço local da aplicação.
 
 ## Deploy
 
-A aplicação está publicada na Vercel:
-
 **[josiane-goncalves-portfolio.vercel.app](https://josiane-goncalves-portfolio.vercel.app/)**
 
-O deploy de produção foi realizado manualmente pelo Vercel CLI. Este README não pressupõe uma integração automática de CI/CD entre GitHub e Vercel.
+Publicado na Vercel, com deploy automático a cada push na branch main.
 
 ## Autoria
 
